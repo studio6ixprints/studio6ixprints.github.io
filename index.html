@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio 6ix Prints | Custom Stickers, Banners, Graphics &amp; Apparel Transfers — Courtice, ON</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            inknavy: '#0F172A',
+            cyanpulse: '#06B6D4',
+            silvermist: '#E2E8F0',
+            magentapulse: '#D946EF',
+            goldaccent: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* CMYKW (Cyan, Magenta, Yellow, Key/Black, White) Print-Shop Canvas */
+    body.cmykw-canvas {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(6, 182, 212, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 92% 14%, rgba(217, 70, 239, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 86% 78%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(15, 23, 42, 0.06) 0%, transparent 38%);
+      background-attachment: fixed;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-enter {
+      animation: viewEnter 0.28s ease-out forwards;
+    }
+
+    /* Interactive Sticker Sheet Die-Cut Hover & Peel Feel */
+    .sticker-peel {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+      cursor: pointer;
+    }
+    .sticker-peel:hover {
+      transform: translateY(-4px) scale(1.03) rotate(-1deg);
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.16));
+    }
+    .sticker-peel.is-active {
+      transform: translateY(-3px) scale(1.03);
+      filter: drop-shadow(0 10px 16px rgba(6, 182, 212, 0.28));
+    }
+  </style>
+</head>
+<body class="cmykw-canvas text-[#0F172A] font-sans antialiased selection:bg-[#06B6D4] selection:text-[#090D16] min-h-screen flex flex-col">
+
+  <!-- Top 5-Channel CMYKW Ink Calibration Strip -->
+  <div class="w-full h-1.5 grid grid-cols-5" aria-hidden="true">
+    <div class="bg-[#06B6D4]" title="C — Cyan"></div>
+    <div class="bg-[#D946EF]" title="M — Magenta"></div>
+    <div class="bg-[#FACC15]" title="Y — Yellow"></div>
+    <div class="bg-[#090D16]" title="K — Key Black"></div>
+    <div class="bg-white border-b border-slate-200" title="W — White"></div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY HEADER & 6-PAGE NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand Emblem Lockup with Generous Breathing Room -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <div class="js-brand-emblem-slot p-1.5 rounded-2xl bg-[#EEF3F8] border border-slate-200/90 shadow-2xs shrink-0" data-size="sm"></div>
+          <div>
+            <div class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#0F172A] leading-none">
+              STUDIO <span class="text-[#06B6D4]">6IX</span> PRINTS
+            </div>
+            <div class="font-mono text-[10px] tracking-widest uppercase text-slate-500 mt-1">
+              Courtice • Clarington • GTA
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop 6-Page Navigation -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1.5">
+          <button type="button" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Home</button>
+          <button type="button" data-nav="services" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Services</button>
+          <button type="button" data-nav="artwork" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Artwork Flow</button>
+          <button type="button" data-nav="gallery" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Gallery</button>
+          <button type="button" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">About</button>
+          <button type="button" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Contact</button>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="navigateTo('contact')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors shadow-2xs">
+            <span>Request a Quote</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-[#0F172A] border border-slate-200 hover:border-[#06B6D4]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 space-y-1.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+          <button type="button" data-nav="home" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">Home</button>
+          <button type="button" data-nav="services" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">Services</button>
+          <button type="button" data-nav="artwork" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">Artwork Flow</button>
+          <button type="button" data-nav="gallery" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">Gallery</button>
+          <button type="button" data-nav="about" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">About</button>
+          <button type="button" data-nav="contact" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">Contact</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN 6-PAGE APPLICATION VIEWS
+       ===================================================================== -->
+  <main class="flex-1">
+
+    <!-- =====================================================================
+         PAGE 1: HOME
+         ===================================================================== -->
+    <section id="page-home" class="page-view view-enter py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Hero Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-2xs text-xs font-mono text-[#0F172A]">
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#06B6D4]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#D946EF]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#090D16]"></span>
+              </span>
+              <span>COURTICE, CLARINGTON • DURHAM REGION &amp; GTA</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0F172A] leading-[1.06]">
+              Precision Print &amp; Cut Vinyl, <span class="text-[#06B6D4]">Stickers</span> &amp; Apparel Transfers.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+              Local maker-run custom printing in Courtice, Ontario. From contour die-cut stickers and kiss-cut sticker sheets to outdoor banners, vehicle graphics, and apparel transfers—crafted with rich CMYK colour accuracy and durable overlaminates.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <button type="button" onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors shadow-2xs">
+                Request a Custom Quote
+              </button>
+              <button type="button" onclick="navigateTo('services')" class="px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-white text-[#0F172A] border border-slate-300 hover:border-[#06B6D4] transition-colors">
+                Explore Print Services
+              </button>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-500">
+              <span>• studio6ixprints.ca</span>
+              <span>• studio6ixprints@gmail.com</span>
+              <span>• Gloss &amp; Matte Overlaminates</span>
+            </div>
+          </div>
+
+          <!-- Interactive Kiss-Cut Sticker Sheet Showcase -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-sm space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-700 font-bold">Interactive Proof Sheet</span>
+                  <h2 class="font-display text-lg font-bold text-[#0F172A]">Tap a Die-Cut Sticker</h2>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">CMYKW</span>
+              </div>
+
+              <!-- Tactile Backing Sheet with Clickable Stickers -->
+              <div class="rounded-2xl bg-[#F8FAFC] border-2 border-dashed border-slate-300 p-4 sm:p-5">
+                <div class="grid grid-cols-2 gap-3.5">
+                  <!-- Sticker 1 -->
+                  <button type="button" data-sheet-id="stickers" onclick="selectSheetSticker('stickers')" class="sticker-peel rounded-2xl bg-white border-2 border-[#0F172A] p-3.5 text-left shadow-2xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 font-bold">DIE-CUT</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#06B6D4]"></span>
+                    </div>
+                    <div class="font-display font-bold text-base text-[#0F172A] mt-2.5">CN Tower 6ix</div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Gloss UV overlaminate</p>
+                  </button>
+
+                  <!-- Sticker 2 -->
+                  <button type="button" data-sheet-id="banners" onclick="selectSheetSticker('banners')" class="sticker-peel rounded-2xl bg-white border-2 border-[#0F172A] p-3.5 text-left shadow-2xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-fuchsia-50 text-fuchsia-700 font-bold">OUTDOOR</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#D946EF]"></span>
+                    </div>
+                    <div class="font-display font-bold text-base text-[#0F172A] mt-2.5">Event Banner</div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Hemmed &amp; grommeted</p>
+                  </button>
+
+                  <!-- Sticker 3 -->
+                  <button type="button" data-sheet-id="graphics" onclick="selectSheetSticker('graphics')" class="sticker-peel rounded-2xl bg-white border-2 border-[#0F172A] p-3.5 text-left shadow-2xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold">VINYL CUT</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span>
+                    </div>
+                    <div class="font-display font-bold text-base text-[#0F172A] mt-2.5">Fleet &amp; Window</div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Pre-masked transfer tape</p>
+                  </button>
+
+                  <!-- Sticker 4 -->
+                  <button type="button" data-sheet-id="apparel" onclick="selectSheetSticker('apparel')" class="sticker-peel rounded-2xl bg-white border-2 border-[#0F172A] p-3.5 text-left shadow-2xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-[#0F172A] font-bold">HEAT PRESS</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#090D16]"></span>
+                    </div>
+                    <div class="font-display font-bold text-base text-[#0F172A] mt-2.5">Apparel Transfer</div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Crisp matte &amp; 3D puff</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selected Sticker Spec Readout -->
+              <div class="rounded-2xl bg-slate-50 border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div id="sheet-detail-title" class="font-display font-bold text-sm text-[#0F172A]">Die-Cut Vinyl Stickers &amp; Sheets</div>
+                  <p id="sheet-detail-desc" class="text-xs text-slate-600 mt-0.5">Precision contour-cut edges with weather-resistant gloss or matte overlaminates.</p>
+                </div>
+                <button type="button" id="sheet-quote-btn" onclick="goToContactWithService('Stickers and Decals')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#090D16] text-white hover:bg-cyan-600 transition-colors shrink-0">
+                  Quote This →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Capability Cards -->
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">What We Print &amp; Cut</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">Core Print Offerings</h2>
+            </div>
+            <button type="button" onclick="navigateTo('services')" class="text-sm font-semibold text-cyan-700 hover:text-cyan-600 self-start sm:self-auto">
+              Compare finishes &amp; details →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <button type="button" onclick="goToContactWithService('Stickers and Decals')" class="text-left rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#06B6D4] p-6 transition-all shadow-2xs group">
+              <span class="font-mono text-xs text-cyan-700 font-bold">01 // STICKERS &amp; DECALS</span>
+              <h3 class="font-display text-xl font-bold text-[#0F172A] mt-2 group-hover:text-cyan-700 transition-colors">Stickers and Decals</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Contour die-cut stickers, kiss-cut sticker sheets, and durable product labels with protective overlaminates.</p>
+            </button>
+
+            <button type="button" onclick="goToContactWithService('Banners')" class="text-left rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#D946EF] p-6 transition-all shadow-2xs group">
+              <span class="font-mono text-xs text-fuchsia-700 font-bold">02 // BANNERS</span>
+              <h3 class="font-display text-xl font-bold text-[#0F172A] mt-2 group-hover:text-fuchsia-700 transition-colors">Banners</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Event banners, retractable stands, and heavy-duty vinyl displays built for high-contrast visibility.</p>
+            </button>
+
+            <button type="button" onclick="goToContactWithService('Graphics')" class="text-left rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#F59E0B] p-6 transition-all shadow-2xs group">
+              <span class="font-mono text-xs text-amber-700 font-bold">03 // GRAPHICS</span>
+              <h3 class="font-display text-xl font-bold text-[#0F172A] mt-2 group-hover:text-amber-700 transition-colors">Graphics</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Commercial vehicle lettering, door logos, storefront window decals, and custom cut vinyl graphics.</p>
+            </button>
+
+            <button type="button" onclick="goToContactWithService('Apparel transfers')" class="text-left rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#090D16] p-6 transition-all shadow-2xs group">
+              <span class="font-mono text-xs text-[#0F172A] font-bold">04 // APPAREL TRANSFERS</span>
+              <h3 class="font-display text-xl font-bold text-[#0F172A] mt-2 group-hover:text-cyan-700 transition-colors">Apparel transfers</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Ready-to-press custom heat transfers and raised dimensional prints for hoodies, tees, and crew gear.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 2: SERVICES
+         ===================================================================== -->
+    <section id="page-services" class="page-view view-enter hidden py-14 sm:py-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <!-- Header & Category Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">Services</span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#0F172A] mt-2 tracking-tight">
+              Custom Print &amp; Cut Services
+            </h1>
+            <p class="text-base text-slate-600 mt-3 leading-relaxed">
+              Select a category, pick a finish preference on any card, and compare gloss vs. matte overlaminates before requesting a quote at <span class="font-semibold text-[#0F172A]">studio6ixprints.ca</span> or <span class="font-semibold text-[#0F172A]">studio6ixprints@gmail.com</span>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-srv-filter="all" class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">All</button>
+            <button type="button" data-srv-filter="stickers" class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Stickers and Decals</button>
+            <button type="button" data-srv-filter="banners" class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Banners</button>
+            <button type="button" data-srv-filter="graphics" class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Graphics</button>
+            <button type="button" data-srv-filter="apparel" class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Apparel transfers</button>
+          </div>
+        </div>
+
+        <!-- 4 Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Stickers and Decals -->
+          <article data-srv-cat="stickers" class="srv-card rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-200 font-bold">STICKERS AND DECALS</span>
+                <span class="font-mono text-xs text-slate-400">DIE-CUT &amp; KISS-CUT</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-[#0F172A]">Stickers and Decals</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Custom contour die-cut stickers, kiss-cut sticker sheets, and product labels printed in rich CMYK and laminated for outdoor weather and scratch resistance.
+              </p>
+
+              <div class="pt-1">
+                <span class="block font-mono text-[11px] uppercase text-slate-500 mb-2">Choose Finish</span>
+                <div class="flex flex-wrap gap-2 js-finish-pills">
+                  <button type="button" data-finish="Gloss Overlaminate" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Gloss UV</button>
+                  <button type="button" data-finish="Matte Overlaminate" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Matte UV</button>
+                  <button type="button" data-finish="Clear Vinyl" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Clear Vinyl</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="quoteFromServiceCard(this, 'Stickers and Decals')" class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors">
+              Quote Stickers and Decals →
+            </button>
+          </article>
+
+          <!-- Banners -->
+          <article data-srv-cat="banners" class="srv-card rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200 font-bold">BANNERS</span>
+                <span class="font-mono text-xs text-slate-400">INDOOR &amp; OUTDOOR</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-[#0F172A]">Banners</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Durable event banners, fence wraps, and retractable banner stands engineered for sharp readability at trade shows, storefronts, and community events.
+              </p>
+
+              <div class="pt-1">
+                <span class="block font-mono text-[11px] uppercase text-slate-500 mb-2">Choose Setup</span>
+                <div class="flex flex-wrap gap-2 js-finish-pills">
+                  <button type="button" data-finish="Hemmed + Grommets" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Hemmed + Grommets</button>
+                  <button type="button" data-finish="Retractable Stand" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Retractable Stand</button>
+                  <button type="button" data-finish="Smooth Matte Blockout" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Matte Blockout</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="quoteFromServiceCard(this, 'Banners')" class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors">
+              Quote Banners →
+            </button>
+          </article>
+
+          <!-- Graphics -->
+          <article data-srv-cat="graphics" class="srv-card rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-bold">GRAPHICS</span>
+                <span class="font-mono text-xs text-slate-400">FLEET &amp; STOREFRONT</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-[#0F172A]">Graphics</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Commercial vehicle door logos, unit lettering, trailer decals, and storefront window graphics supplied pre-masked for clean alignment.
+              </p>
+
+              <div class="pt-1">
+                <span class="block font-mono text-[11px] uppercase text-slate-500 mb-2">Choose Application</span>
+                <div class="flex flex-wrap gap-2 js-finish-pills">
+                  <button type="button" data-finish="Vehicle Door & Fleet" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Vehicle &amp; Fleet</button>
+                  <button type="button" data-finish="Storefront Window" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Storefront Window</button>
+                  <button type="button" data-finish="Rigid Panel Signage" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Rigid Signage</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="quoteFromServiceCard(this, 'Graphics')" class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors">
+              Quote Graphics →
+            </button>
+          </article>
+
+          <!-- Apparel transfers -->
+          <article data-srv-cat="apparel" class="srv-card rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-[#0F172A] border border-slate-300 font-bold">APPAREL TRANSFERS</span>
+                <span class="font-mono text-xs text-slate-400">READY TO PRESS</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-[#0F172A]">Apparel transfers</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Precision-cut heat transfer vinyl and raised dimensional transfers supplied weeded and ready to press onto tees, hoodies, and workwear.
+              </p>
+
+              <div class="pt-1">
+                <span class="block font-mono text-[11px] uppercase text-slate-500 mb-2">Choose Transfer Style</span>
+                <div class="flex flex-wrap gap-2 js-finish-pills">
+                  <button type="button" data-finish="Smooth Matte HTV" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Smooth Matte</button>
+                  <button type="button" data-finish="3D Puff Dimensional" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">3D Puff</button>
+                  <button type="button" data-finish="Full-Colour Transfer" class="finish-pill px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors">Full-Colour</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="quoteFromServiceCard(this, 'Apparel transfers')" class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors">
+              Quote Apparel transfers →
+            </button>
+          </article>
+        </div>
+
+        <!-- Interactive Gloss vs. Matte Overlaminate Lab -->
+        <div class="rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">Overlaminate Lab</span>
+              <h2 class="font-display text-2xl font-bold text-[#0F172A] mt-1">Compare Gloss vs. Matte Overlaminates</h2>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+              <button type="button" id="laminate-toggle-gloss" onclick="setLaminateView('gloss')" class="px-4 py-2 rounded-lg text-xs font-mono font-semibold transition-colors">Gloss</button>
+              <button type="button" id="laminate-toggle-matte" onclick="setLaminateView('matte')" class="px-4 py-2 rounded-lg text-xs font-mono font-semibold transition-colors">Matte</button>
+              <button type="button" id="laminate-toggle-both" onclick="setLaminateView('both')" class="px-4 py-2 rounded-lg text-xs font-mono font-semibold transition-colors">Both</button>
+            </div>
+          </div>
+
+          <div id="laminate-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div id="laminate-box-gloss" class="rounded-2xl bg-slate-50 border border-cyan-200 p-6 space-y-2.5">
+              <span class="font-mono text-xs text-cyan-700 font-bold">GLOSS OVERLAMINATE</span>
+              <h3 class="font-display text-xl font-bold text-[#0F172A]">High-Sheen Colour Punch</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Enhances deep blacks and vibrant CMYK saturation with a crisp, wipe-clean reflective finish ideal for die-cut stickers, product labels, and vehicle graphics.
+              </p>
+            </div>
+
+            <div id="laminate-box-matte" class="rounded-2xl bg-slate-50 border border-fuchsia-200 p-6 space-y-2.5">
+              <span class="font-mono text-xs text-fuchsia-700 font-bold">MATTE OVERLAMINATE</span>
+              <h3 class="font-display text-xl font-bold text-[#0F172A]">Smooth Low-Glare Diffusion</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Softens harsh overhead or window reflections for effortless legibility on sticker sheets, storefront signage, and modern brand packaging.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 3: ARTWORK FLOW (STEP-BY-STEP CUSTOMER SUBMISSION FLOW)
+         ===================================================================== -->
+    <section id="page-artwork" class="page-view view-enter hidden py-14 sm:py-18">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <!-- Intro -->
+        <div class="space-y-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">Artwork Guide</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#0F172A] tracking-tight">
+            Artwork checklist
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Getting your artwork ready is easy when you know what to look for. Here are a few friendly pointers to check before you send it over. Not sure about something? Just ask us.
+          </p>
+        </div>
+
+        <!-- Customer Submission Flow -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 class="font-display text-2xl font-bold text-[#0F172A]">Before you send your artwork</h2>
+            <span class="font-mono text-xs text-cyan-700 font-semibold">Click any step to pre-fill a note in your quote</span>
+          </div>
+
+          <ol class="space-y-4">
+            <!-- Step 1 -->
+            <li class="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#06B6D4] p-6 shadow-2xs transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-[#06B6D4] text-[#090D16] font-mono font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                    <h3 class="font-display text-xl font-bold text-[#0F172A]">File format</h3>
+                  </div>
+                  <p class="text-sm text-slate-700 font-medium">
+                    Send the file in the form it was created in, or ask us what works best.
+                  </p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li>Vector artwork tends to stay sharp at any size. It’s often saved in SVG, PDF or AI files.</li>
+                    <li>Layered or editable originals make small tweaks easier.</li>
+                    <li>If you only have a screenshot or photo of your design, mention that when you get in touch.</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="applyArtworkFlowNote('File format: Sending original file / need help checking SVG, PDF, AI, or photo format.')" class="self-start px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors shrink-0">
+                  Add note to quote →
+                </button>
+              </div>
+            </li>
+
+            <!-- Step 2 -->
+            <li class="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#06B6D4] p-6 shadow-2xs transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-[#06B6D4] text-[#090D16] font-mono font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                    <h3 class="font-display text-xl font-bold text-[#0F172A]">Image quality</h3>
+                  </div>
+                  <p class="text-sm text-slate-700 font-medium">
+                    Start with the sharpest artwork you have.
+                  </p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li>Use the largest, original version you have.</li>
+                    <li>Avoid images saved from social media or messaging apps, which are often compressed.</li>
+                    <li>Zoom in on your screen: if edges look blurry or blocky, they may print that way too.</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="applyArtworkFlowNote('Image quality: Would like you to check sharpness on my original artwork file.')" class="self-start px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors shrink-0">
+                  Add note to quote →
+                </button>
+              </div>
+            </li>
+
+            <!-- Step 3 -->
+            <li class="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#06B6D4] p-6 shadow-2xs transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-[#06B6D4] text-[#090D16] font-mono font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                    <h3 class="font-display text-xl font-bold text-[#0F172A]">Dimensions</h3>
+                  </div>
+                  <p class="text-sm text-slate-700 font-medium">
+                    Think about where your design will end up.
+                  </p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li>Tell us the size you have in mind for your sticker, banner, vehicle graphic or transfer.</li>
+                    <li>Artwork that looks great small can look soft when enlarged a lot.</li>
+                    <li>Banners and vehicle graphics are viewed from a distance, so keep key details bold and easy to read.</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="applyArtworkFlowNote('Dimensions: Looking for advice on best finished size and viewing distance readability.')" class="self-start px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors shrink-0">
+                  Add note to quote →
+                </button>
+              </div>
+            </li>
+
+            <!-- Step 4 -->
+            <li class="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#06B6D4] p-6 shadow-2xs transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-[#06B6D4] text-[#090D16] font-mono font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                    <h3 class="font-display text-xl font-bold text-[#0F172A]">Transparency</h3>
+                  </div>
+                  <p class="text-sm text-slate-700 font-medium">
+                    Clear backgrounds help your design stand on its own.
+                  </p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li>If you want only the design itself, say so and use a transparent background where you can.</li>
+                    <li>A white box around your logo can print as a white box.</li>
+                    <li>If you're not sure whether your file has a background, get in touch.</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="applyArtworkFlowNote('Transparency: I want only the design itself without a white background box—please confirm my file.')" class="self-start px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors shrink-0">
+                  Add note to quote →
+                </button>
+              </div>
+            </li>
+
+            <!-- Step 5 -->
+            <li class="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#06B6D4] p-6 shadow-2xs transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-[#06B6D4] text-[#090D16] font-mono font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                    <h3 class="font-display text-xl font-bold text-[#0F172A]">Proofreading</h3>
+                  </div>
+                  <p class="text-sm text-slate-700 font-medium">
+                    A quick read-through saves a lot of trouble.
+                  </p>
+                  <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li>Check names, phone numbers, web addresses and dates carefully.</li>
+                    <li>Ask someone else to read it too, since fresh eyes spot what you've stopped seeing.</li>
+                    <li>Look at spacing and spelling in small text before you send it.</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="applyArtworkFlowNote('Proofreading: Names, phone numbers, web addresses, and small text have been reviewed.')" class="self-start px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors shrink-0">
+                  Add note to quote →
+                </button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Closing Questions Callout -->
+        <div class="rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <h2 class="font-display text-2xl font-bold text-[#0F172A]">Questions about your file?</h2>
+            <p class="text-sm sm:text-base text-slate-600">
+              Not sure if your artwork is ready? Tell us about your project and ask about your file.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors shrink-0">
+            Ask About Your File →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 4: GALLERY
+         ===================================================================== -->
+    <section id="page-gallery" class="page-view view-enter hidden py-14 sm:py-18">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Intro -->
+        <div class="max-w-3xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">Gallery</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#0F172A] mt-2 tracking-tight">
+            Our work.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">
+            This gallery is for finished stickers, banners, vehicle graphics and apparel transfers. There are no photos to show yet.
+          </p>
+        </div>
+
+        <!-- Finished Work & Interactive Filter Tabs -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 class="font-display text-2xl font-bold text-[#0F172A]">Finished work</h2>
+            <div id="gallery-filter-tabs" class="flex flex-wrap gap-2">
+              <button type="button" data-gal-tab="All" class="gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">All</button>
+              <button type="button" data-gal-tab="Stickers" class="gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Stickers</button>
+              <button type="button" data-gal-tab="Banners" class="gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Banners</button>
+              <button type="button" data-gal-tab="Vehicle graphics" class="gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Vehicle graphics</button>
+              <button type="button" data-gal-tab="Apparel transfers" class="gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">Apparel transfers</button>
+            </div>
+          </div>
+
+          <!-- Photos Coming Soon Card -->
+          <div class="rounded-2xl bg-white border border-[#E2E8F0] p-8 sm:p-12 shadow-2xs text-center space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-[#E2E8F0] font-mono text-xs text-[#0F172A] font-bold">
+              <span class="w-2 h-2 rounded-full bg-[#06B6D4]"></span>
+              <span id="gal-active-category-badge">ALL • PHOTOS COMING SOON</span>
+            </div>
+
+            <div class="max-w-xl mx-auto space-y-2.5">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
+                Photos coming soon
+              </h3>
+              <p class="font-display text-lg font-semibold text-cyan-700">
+                Photos of finished jobs are coming soon
+              </p>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed pt-1">
+                Have something you'd like printed? Tell us about your project and we'll talk it through.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button type="button" id="gal-start-project-btn" onclick="startProjectFromGallery()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors cursor-pointer">
+                Start a project
+              </button>
+              <button type="button" onclick="navigateTo('artwork')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold bg-white text-[#0F172A] border border-slate-300 hover:border-[#06B6D4] transition-colors cursor-pointer">
+                Check your artwork
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 5: ABOUT
+         ===================================================================== -->
+    <section id="page-about" class="page-view view-enter hidden py-14 sm:py-18">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center rounded-3xl bg-white border border-[#E2E8F0] p-7 sm:p-10 shadow-2xs">
+          <div class="md:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-[#EEF3F8] border border-slate-200">
+            <div class="js-brand-emblem-slot" data-size="lg"></div>
+            <div class="font-display font-bold text-xl text-[#0F172A] mt-4 tracking-tight">STUDIO 6IX</div>
+            <div class="font-mono text-xs tracking-[0.28em] text-[#0F172A] mt-0.5">PRINTS</div>
+          </div>
+
+          <div class="md:col-span-8 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">About Studio 6ix Prints</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight">
+              Maker-Focused Print &amp; Cut Craft in Courtice, Ontario.
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Based in Courtice, Clarington, Ontario, Studio 6ix Prints produces custom vinyl stickers, decals, banners, vehicle &amp; window graphics, and apparel transfers for small businesses, trades, local brands, and creators across Durham Region and the Greater Toronto Area.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every job is focused on crisp print-and-cut registration, rich CMYK colour accuracy, and durable overlaminates built to hold up indoors and outdoors.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors">
+                Start a Custom Quote
+              </button>
+              <a href="mailto:studio6ixprints@gmail.com" class="px-5 py-3 rounded-xl text-sm font-mono font-semibold bg-slate-100 text-[#0F172A] border border-slate-200 hover:border-[#06B6D4] transition-colors">
+                studio6ixprints@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-2">
+            <span class="font-mono text-xs text-cyan-700 font-bold">01 // PRECISION CUT</span>
+            <h2 class="font-display text-lg font-bold text-[#0F172A]">Clean Contour &amp; Kiss Cuts</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Tight blade tracking around custom shapes, sticker sheets, and pre-masked vinyl lettering.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-2">
+            <span class="font-mono text-xs text-fuchsia-700 font-bold">02 // COLOUR &amp; FINISH</span>
+            <h2 class="font-display text-lg font-bold text-[#0F172A]">CMYK Punch &amp; Overlaminates</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Saturated CMYK ink output paired with protective gloss or matte overlaminates for long-term wear.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-2">
+            <span class="font-mono text-xs text-amber-700 font-bold">03 // LOCAL COVERAGE</span>
+            <h2 class="font-display text-lg font-bold text-[#0F172A]">Durham Region &amp; GTA</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">Serving Courtice, Bowmanville, Oshawa, Whitby, Ajax, Pickering, and the Greater Toronto Area.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 6: CONTACT & CUSTOM QUOTE REQUEST
+         ===================================================================== -->
+    <section id="page-contact" class="page-view view-enter hidden py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-700 font-bold">Contact &amp; Quotes</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#0F172A] mt-2 tracking-tight">
+            Request a Custom Quote
+          </h1>
+          <p class="text-base text-slate-600 mt-3 leading-relaxed">
+            Tell us what you are printing, approximate sizes, and quantities. Quotes are sent directly to <span class="font-semibold text-[#0F172A]">studio6ixprints@gmail.com</span> via <span class="font-semibold text-[#0F172A]">studio6ixprints.ca</span>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Form -->
+          <form id="quote-request-form" class="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block font-mono text-xs uppercase text-slate-600 mb-1.5">Your Name *</label>
+                <input id="contact-name" name="name" type="text" required placeholder="Alex Mercer" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:border-[#06B6D4]" />
+              </div>
+              <div>
+                <label for="contact-email" class="block font-mono text-xs uppercase text-slate-600 mb-1.5">Email Address *</label>
+                <input id="contact-email" name="email" type="email" required placeholder="you@business.ca" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:border-[#06B6D4]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-service" class="block font-mono text-xs uppercase text-slate-600 mb-1.5">Service</label>
+                <select id="contact-service" name="service" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:border-[#06B6D4]">
+                  <option value="Stickers and Decals">Stickers and Decals</option>
+                  <option value="Banners">Banners</option>
+                  <option value="Graphics">Graphics</option>
+                  <option value="Apparel transfers">Apparel transfers</option>
+                  <option value="Something else">Something else</option>
+                </select>
+              </div>
+              <div>
+                <label for="contact-dimensions" class="block font-mono text-xs uppercase text-slate-600 mb-1.5">Dimensions &amp; Quantity</label>
+                <input id="contact-dimensions" name="dimensions" type="text" placeholder="e.g., 3&quot; x 3&quot; die-cut, 100 pcs" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:border-[#06B6D4]" />
+              </div>
+            </div>
+
+            <!-- Conditional "Something else" Custom Service Input -->
+            <div id="something-else-wrapper" class="hidden rounded-xl bg-cyan-50/70 border border-cyan-200 p-4 space-y-2">
+              <label for="contact-something-else" class="block font-mono text-xs uppercase text-cyan-800 font-bold">Describe What You Need Printed *</label>
+              <input id="contact-something-else" name="custom_service_detail" type="text" placeholder="e.g., Custom labels, wall graphics, event signage, or multi-item bundle" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-cyan-300 text-sm text-[#0F172A] focus:outline-none focus:border-[#06B6D4]" />
+            </div>
+
+            <!-- Quick Artwork Flow Note Pills -->
+            <div class="space-y-2">
+              <span class="block font-mono text-[11px] uppercase text-slate-500">Quick-Add Artwork Flow Note (Optional)</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="appendContactNote('1. File format: Vector (SVG/PDF/AI) or original file ready.')" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors">+ 1. File format</button>
+                <button type="button" onclick="appendContactNote('2. Image quality: High-res original file checked.')" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors">+ 2. Image quality</button>
+                <button type="button" onclick="appendContactNote('3. Dimensions: Target finished size noted above.')" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors">+ 3. Dimensions</button>
+                <button type="button" onclick="appendContactNote('4. Transparency: Clear/transparent background requested.')" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors">+ 4. Transparency</button>
+                <button type="button" onclick="appendContactNote('5. Proofreading: All text, dates & contact info checked.')" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 text-[#0F172A] hover:bg-[#06B6D4] hover:text-[#090D16] transition-colors">+ 5. Proofreading</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-notes" class="block font-mono text-xs uppercase text-slate-600 mb-1.5">Project Details &amp; Finish Notes</label>
+              <textarea id="contact-notes" name="notes" rows="4" placeholder="Share gloss or matte overlaminate preference, indoor/outdoor use, or questions about your artwork file..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:border-[#06B6D4]"></textarea>
+            </div>
+
+            <!-- Status Banner -->
+            <div id="quote-status-box" class="hidden rounded-xl p-4 text-sm"></div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button type="submit" id="send-quote-btn" class="flex-1 py-3.5 px-6 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400 transition-colors">
+                Send Quote
+              </button>
+              <button type="button" id="copy-quote-btn" onclick="copyQuoteText()" class="py-3.5 px-5 rounded-xl text-sm font-semibold bg-slate-100 text-[#0F172A] border border-slate-300 hover:border-[#06B6D4] transition-colors">
+                Copy Quote Text
+              </button>
+            </div>
+          </form>
+
+          <!-- Right Live Summary & Direct Studio Info -->
+          <aside class="lg:col-span-5 space-y-5">
+            <div class="rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-4">
+              <div class="flex items-center gap-3 pb-3 border-b border-slate-200">
+                <div class="js-brand-emblem-slot p-1 rounded-xl bg-[#EEF3F8] border border-slate-200" data-size="sm"></div>
+                <div>
+                  <span class="font-mono text-[11px] uppercase text-cyan-700 font-bold">Live Quote Draft</span>
+                  <h2 class="font-display text-lg font-bold text-[#0F172A]">Recipient: studio6ixprints@gmail.com</h2>
+                </div>
+              </div>
+
+              <pre id="live-quote-preview" class="font-mono text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4 whitespace-pre-wrap leading-relaxed"></pre>
+
+              <div class="text-xs text-slate-500 space-y-1">
+                <p><strong class="text-[#0F172A]">Studio Location:</strong> Courtice, Clarington, Ontario</p>
+                <p><strong class="text-[#0F172A]">Service Area:</strong> Durham Region &amp; Greater Toronto Area</p>
+                <p><strong class="text-[#0F172A]">Website:</strong> studio6ixprints.ca</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden Standard FormSubmit Fallback for Sandboxed Previews -->
+  <form id="formsubmit-fallback-form" action="https://formsubmit.co/studio6ixprints@gmail.com" method="POST" target="_blank" class="hidden">
+    <input type="hidden" name="_subject" id="fb-subject" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="name" id="fb-name" />
+    <input type="hidden" name="email" id="fb-email" />
+    <input type="hidden" name="service" id="fb-service" />
+    <input type="hidden" name="dimensions" id="fb-dimensions" />
+    <input type="hidden" name="notes" id="fb-notes" />
+  </form>
+
+  <!-- =====================================================================
+       FOOTER LOCKUP
+       ===================================================================== -->
+  <footer class="bg-white/95 border-t border-[#E2E8F0] mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="js-brand-emblem-slot p-1.5 rounded-2xl bg-[#EEF3F8] border border-slate-200" data-size="sm"></div>
+          <div>
+            <div class="font-display font-bold text-base text-[#0F172A]">STUDIO 6IX PRINTS</div>
+            <p class="text-xs text-slate-600 mt-0.5">Courtice, Clarington, Ontario • Serving Durham Region &amp; the GTA</p>
+            <p class="font-mono text-xs text-cyan-700 mt-1">studio6ixprints.ca • studio6ixprints@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('home')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0F172A]">Home</button>
+          <button type="button" onclick="navigateTo('services')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0F172A]">Services</button>
+          <button type="button" onclick="navigateTo('artwork')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0F172A]">Artwork Flow</button>
+          <button type="button" onclick="navigateTo('gallery')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0F172A]">Gallery</button>
+          <button type="button" onclick="navigateTo('about')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0F172A]">About</button>
+          <button type="button" onclick="navigateTo('contact')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400">Request a Quote</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CLIENT-SIDE ROUTING & INTERACTIVE APPLICATION LOGIC
+       ===================================================================== -->
+  <script>
+    // Exact Vector Match of Uploaded Studio 6ix Prints Logo Emblem
+    function createStudio6ixEmblemSVG(pxSize) {
+      const uid = 's6-' + Math.random().toString(36).slice(2, 7);
+      return `
+        <svg width="${pxSize}" height="${pxSize}" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio 6ix Prints Logo Emblem">
+          <defs>
+            <!-- Outer Arch & Spine Prismatic Gradient (Purple -> Magenta -> Orange -> Yellow) -->
+            <linearGradient id="${uid}-arch" x1="56" y1="95" x2="142" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6"/>
+              <stop offset="28%" stop-color="#6D28D9"/>
+              <stop offset="52%" stop-color="#D946EF"/>
+              <stop offset="78%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#FACC15"/>
+            </linearGradient>
+            <!-- Inner Spine-to-Bowl Gradient (Violet -> Blue -> Cyan) -->
+            <linearGradient id="${uid}-spine" x1="65" y1="62" x2="88" y2="148" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9333EA"/>
+              <stop offset="45%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#06B6D4"/>
+            </linearGradient>
+            <!-- Right & Bottom Bowl Prismatic Gradient (Green -> Yellow -> Teal -> Blue) -->
+            <linearGradient id="${uid}-bowl" x1="126" y1="88" x2="96" y2="156" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="38%" stop-color="#EAB308"/>
+              <stop offset="72%" stop-color="#06B6D4"/>
+              <stop offset="100%" stop-color="#3B82F6"/>
+            </linearGradient>
+            <!-- CN Tower Faceted Warm Gradient -->
+            <linearGradient id="${uid}-tower-left" x1="94" y1="24" x2="100" y2="136" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F97316"/>
+              <stop offset="45%" stop-color="#FACC15"/>
+              <stop offset="100%" stop-color="#F97316"/>
+            </linearGradient>
+            <linearGradient id="${uid}-tower-right" x1="100" y1="24" x2="108" y2="136" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EF4444"/>
+              <stop offset="55%" stop-color="#EC4899"/>
+              <stop offset="100%" stop-color="#9333EA"/>
+            </linearGradient>
+            <!-- Plotter Blades Warm-to-Magenta Gradient -->
+            <linearGradient id="${uid}-blade" x1="46" y1="114" x2="94" y2="158" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FACC15"/>
+              <stop offset="50%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#E11D48"/>
+            </linearGradient>
+          </defs>
+
+          <!-- NUMERAL 6 OUTER DARK NAVY SILHOUETTE -->
+          <path d="M138 61L124 75C116 67 107 63 97 63C80 63 70 76 70 96V102C77 92 88 86 102 86C125 86 142 102 142 124C142 146 124 162 100 162C74 162 56 145 56 116V98C56 64 76 45 102 45C117 45 129 51 138 61Z"
+                fill="#0D172A" stroke="#0D172A" stroke-width="8" stroke-linejoin="round"/>
+
+          <!-- NUMERAL 6 PRISMATIC INNER BANDS -->
+          <!-- Upper Hook & Spine -->
+          <path d="M134 61L124 71C116 63 107 59 97 59C77 59 66 74 66 96V122C66 136 74 148 88 153L92 141C82 137 77 129 77 118V96C77 80 85 70 99 70C108 70 116 74 123 81L134 61Z"
+                fill="url(#${uid}-arch)"/>
+          <!-- Left Spine & Lower Left Curve -->
+          <path d="M62 96C62 135 76 156 100 156C106 156 111 155 116 153L111 141C107 143 104 144 100 144C83 144 74 132 74 114V96H62Z"
+                fill="url(#${uid}-spine)"/>
+          <!-- Right & Bottom Bowl Ring -->
+          <path d="M75 105C81 95 91 90 103 90C122 90 136 104 136 123C136 142 121 156 100 156C91 156 83 153 77 148L85 138C89 142 94 144 100 144C114 144 123 135 123 123C123 111 114 102 102 102C92 102 84 107 80 115L75 105Z"
+                fill="url(#${uid}-bowl)"/>
+          <!-- Inner Bowl Dark Navy Cutout -->
+          <circle cx="101" cy="123" r="16" fill="#EEF3F8" stroke="#0D172A" stroke-width="5"/>
+
+          <!-- CENTERED CN TOWER SILHOUETTE -->
+          <g stroke="#0D172A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Top Spire -->
+            <rect x="98.2" y="22" width="3.6" height="19" rx="1.8" fill="#EF4444"/>
+            <!-- Upper Mast -->
+            <rect x="96.8" y="41" width="6.4" height="22" fill="#F97316"/>
+            <!-- SkyPod Upper Collar -->
+            <polygon points="92,63 108,63 106,68 94,68" fill="#06B6D4"/>
+            <!-- Main Observation Pod -->
+            <rect x="89.5" y="68" width="21" height="6.5" rx="3" fill="#FACC15"/>
+            <!-- Lower Pod Taper -->
+            <polygon points="92,74.5 108,74.5 105,80 95,80" fill="#EC4899"/>
+            <!-- Left Facet of Main Tower Shaft -->
+            <polygon points="95.5,80 100,80 100,136 92,136" fill="url(#${uid}-tower-left)"/>
+            <!-- Right Facet of Main Tower Shaft -->
+            <polygon points="100,80 104.5,80 108,136 100,136" fill="url(#${uid}-tower-right)"/>
+          </g>
+
+          <!-- CROSSED X VINYL PLOTTER BLADES AT LOWER LEFT -->
+          <g stroke="#0D172A" stroke-width="3.4" stroke-linejoin="round">
+            <!-- Back Blade (Top-Left Notch to Bottom-Right Tip) -->
+            <polygon points="44,113 59,113 94,154 81,157" fill="url(#${uid}-blade)"/>
+            <!-- Front Blade (Bottom-Left Tip to Top-Right Holder) -->
+            <polygon points="43,157 84,115 95,121 56,158" fill="url(#${uid}-blade)"/>
+            <!-- Plotter Collar Detail -->
+            <line x1="60" y1="133" x2="69" y2="142" stroke="#0D172A" stroke-width="3.6"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function mountBrandEmblems() {
+      document.querySelectorAll('.js-brand-emblem-slot').forEach(slot => {
+        const px = slot.dataset.size === 'lg' ? 92 : 38;
+        slot.innerHTML = createStudio6ixEmblemSVG(px);
+      });
+    }
+
+    // 6-Page Navigation
+    function navigateTo(pageId) {
+      const targetId = `page-${pageId}`;
+      document.querySelectorAll('.page-view').forEach(sec => {
+        if (sec.id === targetId) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === pageId;
+        btn.className = active
+          ? 'nav-link px-3.5 py-2 rounded-xl text-sm font-semibold bg-[#06B6D4] text-[#090D16] transition-colors'
+          : 'nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-slate-100 transition-colors';
+      });
+
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileDrawer) mobileDrawer.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-link').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+    });
+
+    const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
+    if (mobileToggleBtn) {
+      mobileToggleBtn.addEventListener('click', () => {
+        const drawer = document.getElementById('mobile-menu-drawer');
+        if (drawer) drawer.classList.toggle('hidden');
+      });
+    }
+
+    // Home Interactive Sticker Sheet
+    const SHEET_DETAILS = {
+      stickers: {
+        title: 'Die-Cut Vinyl Stickers & Kiss-Cut Sheets',
+        desc: 'Precision contour-cut edges with weather-resistant gloss or matte overlaminates.',
+        service: 'Stickers and Decals'
+      },
+      banners: {
+        title: 'Event & Retractable Banners',
+        desc: 'High-contrast CMYK banners with reinforced hems, grommets, or retractable display stands.',
+        service: 'Banners'
+      },
+      graphics: {
+        title: 'Vehicle & Storefront Vinyl Graphics',
+        desc: 'Pre-masked commercial door decals, fleet lettering, and crisp window graphics.',
+        service: 'Graphics'
+      },
+      apparel: {
+        title: 'Custom Apparel Heat Transfers',
+        desc: 'Ready-to-press smooth matte and dimensional 3D puff transfers for hoodies and tees.',
+        service: 'Apparel transfers'
+      }
+    };
+
+    function selectSheetSticker(key) {
+      const item = SHEET_DETAILS[key] || SHEET_DETAILS.stickers;
+      document.querySelectorAll('.sticker-peel').forEach(el => {
+        el.classList.toggle('is-active', el.dataset.sheetId === key);
+      });
+      const titleEl = document.getElementById('sheet-detail-title');
+      const descEl = document.getElementById('sheet-detail-desc');
+      const btnEl = document.getElementById('sheet-quote-btn');
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (btnEl) {
+        btnEl.onclick = () => goToContactWithService(item.service);
+      }
+    }
+
+    function goToContactWithService(serviceValue, noteText) {
+      const selectEl = document.getElementById('contact-service');
+      if (selectEl) {
+        selectEl.value = serviceValue;
+      }
+      syncSomethingElseVisibility();
+      if (noteText) {
+        appendContactNote(noteText);
+      } else {
+        refreshQuoteSummary();
+      }
+      navigateTo('contact');
+    }
+
+    // Services Filtering & Finish Pills
+    function filterServices(cat) {
+      document.querySelectorAll('.srv-filter-btn').forEach(btn => {
+        const active = btn.dataset.srvFilter === cat;
+        btn.className = active
+          ? 'srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#06B6D4] text-[#090D16] transition-colors'
+          : 'srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#0F172A] border border-[#E2E8F0] hover:border-[#06B6D4] transition-colors';
+      });
+
+      document.querySelectorAll('.srv-card').forEach(card => {
+        if (cat === 'all' || card.dataset.srvCat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    document.querySelectorAll('.srv-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => filterServices(btn.dataset.srvFilter));
+    });
+
+    function initServiceFinishPills() {
+      document.querySelectorAll('.js-finish-pills').forEach(group => {
+        const pills = Array.from(group.querySelectorAll('.finish-pill'));
+        const selectPill = (chosen) => {
+          pills.forEach(p => {
+            const isSel = p === chosen;
+            p.dataset.selected = isSel ? 'true' : 'false';
+            p.className = isSel
+              ? 'finish-pill px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#090D16] text-white border border-[#090D16] transition-colors'
+              : 'finish-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#06B6D4] transition-colors';
+          });
+        };
+        if (pills.length) {
+          selectPill(pills[0]);
+          pills.forEach(p => p.addEventListener('click', () => selectPill(p)));
+        }
+      });
+    }
+
+    function quoteFromServiceCard(btnEl, serviceName) {
+      const card = btnEl.closest('.srv-card');
+      const activePill = card ? card.querySelector('.finish-pill[data-selected="true"]') : null;
+      const finish = activePill ? `Preferred finish: ${activePill.dataset.finish}` : '';
+      goToContactWithService(serviceName, finish);
+    }
+
+    function setLaminateView(mode) {
+      ['gloss', 'matte', 'both'].forEach(m => {
+        const b = document.getElementById(`laminate-toggle-${m}`);
+        if (b) {
+          b.className = m === mode
+            ? 'px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-[#06B6D4] text-[#090D16] transition-colors'
+            : 'px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-600 hover:text-[#0F172A] transition-colors';
+        }
+      });
+      const grid = document.getElementById('laminate-grid');
+      const glossBox = document.getElementById('laminate-box-gloss');
+      const matteBox = document.getElementById('laminate-box-matte');
+      if (!grid || !glossBox || !matteBox) return;
+
+      if (mode === 'gloss') {
+        grid.className = 'grid grid-cols-1 gap-6';
+        glossBox.classList.remove('hidden');
+        matteBox.classList.add('hidden');
+      } else if (mode === 'matte') {
+        grid.className = 'grid grid-cols-1 gap-6';
+        glossBox.classList.add('hidden');
+        matteBox.classList.remove('hidden');
+      } else {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+        glossBox.classList.remove('hidden');
+        matteBox.classList.remove('hidden');
+      }
+    }
+
+    // Artwork Flow Note Injection
+    function applyArtworkFlowNote(noteLine) {
+      appendContactNote(noteLine);
+      navigateTo('contact');
+    }
+
+    function appendContactNote(noteLine) {
+      const notesEl = document.getElementById('contact-notes');
+      if (!notesEl) return;
+      const current = notesEl.value.trim();
+      if (!current.includes(noteLine)) {
+        notesEl.value = current ? `${current}\n${noteLine}` : noteLine;
+      }
+      refreshQuoteSummary();
+    }
+
+    // Gallery: Category Filter Tabs & "Photos coming soon" State
+    let activeGalleryCategory = 'All';
+
+    const GALLERY_SERVICE_MAP = {
+      'All': 'Stickers and Decals',
+      'Stickers': 'Stickers and Decals',
+      'Banners': 'Banners',
+      'Vehicle graphics': 'Graphics',
+      'Apparel transfers': 'Apparel transfers'
+    };
+
+    function filterGallery(cat) {
+      activeGalleryCategory = cat || 'All';
+      document.querySelectorAll('.gal-tab-btn').forEach(btn => {
+        const active = btn.dataset.galTab === activeGalleryCategory;
+        btn.className = active
+          ? 'gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#06B6D4] text-[#090D16] transition-colors'
+          : 'gal-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#0F172A] border border-[#E2E8F0] hover:border-[#06B6D4] transition-colors';
+      });
+
+      const badgeEl = document.getElementById('gal-active-category-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `${activeGalleryCategory.toUpperCase()} • PHOTOS COMING SOON`;
+      }
+    }
+
+    function startProjectFromGallery() {
+      const mappedService = GALLERY_SERVICE_MAP[activeGalleryCategory] || 'Stickers and Decals';
+      const note = activeGalleryCategory === 'All'
+        ? ''
+        : `Interested in: ${activeGalleryCategory}`;
+      goToContactWithService(mappedService, note);
+    }
+
+    document.querySelectorAll('.gal-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => filterGallery(btn.dataset.galTab));
+    });
+
+    // Contact Form: "Something else" Toggle, Live Summary & Send Quote
+    function syncSomethingElseVisibility() {
+      const serviceSelect = document.getElementById('contact-service');
+      const wrapper = document.getElementById('something-else-wrapper');
+      if (!serviceSelect || !wrapper) return;
+      if (serviceSelect.value === 'Something else') {
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    function buildQuoteData() {
+      const name = (document.getElementById('contact-name')?.value || '').trim();
+      const email = (document.getElementById('contact-email')?.value || '').trim();
+      const serviceRaw = document.getElementById('contact-service')?.value || 'Stickers and Decals';
+      const customDetail = (document.getElementById('contact-something-else')?.value || '').trim();
+      const service = serviceRaw === 'Something else' && customDetail
+        ? `Something else (${customDetail})`
+        : serviceRaw;
+      const dimensions = (document.getElementById('contact-dimensions')?.value || '').trim();
+      const notes = (document.getElementById('contact-notes')?.value || '').trim();
+
+      const summaryText = [
+        'STUDIO 6IX PRINTS — QUOTE REQUEST',
+        'To: studio6ixprints@gmail.com | studio6ixprints.ca',
+        '----------------------------------------',
+        `Name: ${name || '(Not entered yet)'}`,
+        `Email: ${email || '(Not entered yet)'}`,
+        `Service: ${service}`,
+        `Dimensions & Qty: ${dimensions || '(Not specified)'}`,
+        `Notes:\n${notes || '(No additional notes)'}`
+      ].join('\n');
+
+      return { name, email, service, dimensions, notes, summaryText };
+    }
+
+    function refreshQuoteSummary() {
+      const previewEl = document.getElementById('live-quote-preview');
+      if (previewEl) {
+        previewEl.textContent = buildQuoteData().summaryText;
+      }
+    }
+
+    ['contact-name', 'contact-email', 'contact-service', 'contact-something-else', 'contact-dimensions', 'contact-notes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          syncSomethingElseVisibility();
+          refreshQuoteSummary();
+        });
+        el.addEventListener('change', () => {
+          syncSomethingElseVisibility();
+          refreshQuoteSummary();
+        });
+      }
+    });
+
+    function showQuoteStatus(htmlMsg, variant) {
+      const box = document.getElementById('quote-status-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      if (variant === 'error') {
+        box.className = 'rounded-xl p-4 text-sm bg-rose-50 border border-rose-200 text-rose-800';
+      } else if (variant === 'warn') {
+        box.className = 'rounded-xl p-4 text-sm bg-amber-50 border border-amber-200 text-amber-900 space-y-2.5';
+      } else {
+        box.className = 'rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+      }
+      box.innerHTML = htmlMsg;
+    }
+
+    function triggerFormSubmitFallback() {
+      const data = buildQuoteData();
+      document.getElementById('fb-subject').value = `Studio 6ix Prints Quote Request — ${data.service}`;
+      document.getElementById('fb-name').value = data.name;
+      document.getElementById('fb-email').value = data.email;
+      document.getElementById('fb-service').value = data.service;
+      document.getElementById('fb-dimensions').value = data.dimensions || 'Not specified';
+      document.getElementById('fb-notes').value = data.notes || 'None';
+      document.getElementById('formsubmit-fallback-form').submit();
+    }
+
+    function copyQuoteText() {
+      const { summaryText } = buildQuoteData();
+      const ta = document.createElement('textarea');
+      ta.value = summaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showQuoteStatus('Quote summary copied to clipboard. You can paste it directly into an email to <strong>studio6ixprints@gmail.com</strong>.', 'success');
+    }
+
+    const quoteForm = document.getElementById('quote-request-form');
+    if (quoteForm) {
+      quoteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = buildQuoteData();
+
+        if (!data.name || !data.email) {
+          showQuoteStatus('Please enter your <strong>Name</strong> and <strong>Email Address</strong> so Studio 6ix Prints can reply with your quote.', 'error');
+          return;
+        }
+
+        const sendBtn = document.getElementById('send-quote-btn');
+        if (sendBtn) {
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'Sending Quote...';
+        }
+
+        const isSandboxedPreview = !window.location.origin || window.location.origin === 'null' || window.location.protocol === 'about:' || window.location.protocol === 'srcdoc:';
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5500);
+
+        try {
+          if (isSandboxedPreview) {
+            throw new Error('Preview sandbox origin');
+          }
+
+          const res = await fetch('https://formsubmit.co/ajax/studio6ixprints@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              _subject: `Studio 6ix Prints Quote Request — ${data.service}`,
+              name: data.name,
+              email: data.email,
+              service: data.service,
+              dimensions: data.dimensions || 'Not specified',
+              notes: data.notes || 'None'
+            })
+          });
+
+          clearTimeout(timeoutId);
+          if (!res.ok) throw new Error('Submission failed');
+
+          showQuoteStatus('<strong>Quote sent!</strong> Your project request has been delivered to <strong>studio6ixprints@gmail.com</strong>. We will follow up shortly from Courtice, ON.', 'success');
+        } catch (err) {
+          clearTimeout(timeoutId);
+          showQuoteStatus(
+            `<div><strong>Preview Mode Notice:</strong> Embedded previews block background requests without a live domain origin. Once hosted on <strong>studio6ixprints.ca</strong>, Send Quote submits directly in the background.</div>
+             <div class="flex flex-wrap gap-2 pt-1">
+               <button type="button" onclick="triggerFormSubmitFallback()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#06B6D4] text-[#090D16] hover:bg-cyan-400">Send via FormSubmit Now →</button>
+               <button type="button" onclick="copyQuoteText()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-[#0F172A] border border-slate-300">Copy Quote Text</button>
+             </div>`,
+            'warn'
+          );
+        } finally {
+          if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Send Quote';
+          }
+        }
+      });
+    }
+
+    // Initialize Site
+    mountBrandEmblems();
+    selectSheetSticker('stickers');
+    filterServices('all');
+    initServiceFinishPills();
+    setLaminateView('both');
+    filterGallery('All');
+    syncSomethingElseVisibility();
+    refreshQuoteSummary();
+    navigateTo('home');
+  </script>
+</body>
+</html>
